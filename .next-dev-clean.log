@@ -1,0 +1,1740 @@
+
+> uzman-rehber@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.23
+  - Local:        http://localhost:3000
+  - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 1503ms
+ ✓ Compiled /middleware in 296ms (72 modules)
+ ○ Compiling / ...
+ ✓ Compiled / in 2.5s (530 modules)
+ ✓ Compiled in 261ms (264 modules)
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") OFFSET $2) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."branches"."id" FROM "public"."branches" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."countries"."id" FROM "public"."countries" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ GET / 200 in 4179ms
+ ✓ Compiled /api/subfolder-configs in 130ms (287 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id" OFFSET $2
+prisma:query SELECT "public"."subfolder_configs"."id", "public"."subfolder_configs"."branch_id", "public"."subfolder_configs"."country_id", "public"."subfolder_configs"."is_active", "public"."subfolder_configs"."icon", "public"."subfolder_configs"."display_name", "public"."subfolder_configs"."expert_count", "public"."subfolder_configs"."sort_order", "public"."subfolder_configs"."theme_color", "public"."subfolder_configs"."analytics_config", "public"."subfolder_configs"."robots_txt" FROM "public"."subfolder_configs" WHERE "public"."subfolder_configs"."is_active" = $1 ORDER BY "public"."subfolder_configs"."sort_order" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+ GET /api/subfolder-configs 200 in 789ms
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id" OFFSET $2
+prisma:query SELECT "public"."subfolder_configs"."id", "public"."subfolder_configs"."branch_id", "public"."subfolder_configs"."country_id", "public"."subfolder_configs"."is_active", "public"."subfolder_configs"."icon", "public"."subfolder_configs"."display_name", "public"."subfolder_configs"."expert_count", "public"."subfolder_configs"."sort_order", "public"."subfolder_configs"."theme_color", "public"."subfolder_configs"."analytics_config", "public"."subfolder_configs"."robots_txt" FROM "public"."subfolder_configs" WHERE "public"."subfolder_configs"."is_active" = $1 ORDER BY "public"."subfolder_configs"."sort_order" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+ GET /api/subfolder-configs 200 in 615ms
+ ✓ Compiled /[branch]/[country]/[[...location]] in 302ms (568 modules)
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2,$3,$4) OFFSET $5
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+ ✓ Compiled /api/view in 113ms (312 modules)
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query 
+    SELECT
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'views'
+      ) AS "viewsExists",
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'clicks'
+      ) AS "clicksExists"
+  
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query UPDATE "public"."experts" SET "views" = ("public"."experts"."views" + $1) WHERE "public"."experts"."id" IN ($2,$3)
+prisma:query COMMIT
+ POST /api/view 200 in 845ms
+ ✓ Compiled /[branch]/[country]/[expert-slug] in 477ms (617 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."branch_id", "public"."experts"."city_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL))) LIMIT $3 OFFSET $4
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."city_id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL)) AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."slug", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."districts"."id", "public"."districts"."slug", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."reviews"."id", "public"."reviews"."author_name", "public"."reviews"."rating", "public"."reviews"."body", "public"."reviews"."created_at", "public"."reviews"."expert_id" FROM "public"."reviews" WHERE ("public"."reviews"."status" = CAST($1::text AS "public"."ReviewStatus") AND "public"."reviews"."expert_id" IN ($2)) ORDER BY "public"."reviews"."created_at" DESC OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."key", "public"."settings"."value" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2,$3) OFFSET $4
+prisma:query COMMIT
+ GET /psikolog/tr/ayse-yilmaz 200 in 3704ms
+ ✓ Compiled /uzman-kayit in 264ms (626 modules)
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE 1=1 ORDER BY "public"."countries"."code" ASC OFFSET $1
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE 1=1 ORDER BY "public"."branches"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."cities"."id", "public"."cities"."country_id", "public"."cities"."slug", "public"."cities"."name" FROM "public"."cities" WHERE 1=1 ORDER BY "public"."cities"."name" ASC OFFSET $1
+prisma:query SELECT "public"."districts"."id", "public"."districts"."city_id", "public"."districts"."slug", "public"."districts"."name" FROM "public"."districts" WHERE 1=1 ORDER BY "public"."districts"."name" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."district_id", "public"."neighborhoods"."slug", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE 1=1 ORDER BY "public"."neighborhoods"."name" ASC OFFSET $1
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."branch_id", "public"."work_methods"."slug", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE 1=1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."branch_id", "public"."work_areas"."slug", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE 1=1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query COMMIT
+ ✓ Compiled /uzman-giris in 229ms (645 modules)
+ ✓ Compiled /uzman-paneli in 167ms (643 modules)
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ ✓ Compiled /uzman-paneli/talepler in 189ms (649 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" = CAST($2::text AS "public"."LeadStatus")) OFFSET $3) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."status"::text FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."leads"."id", "public"."leads"."expert_id", "public"."leads"."full_name", "public"."leads"."phone", "public"."leads"."email", "public"."leads"."message", "public"."leads"."preferred_contact", "public"."leads"."status"::text, "public"."leads"."source", "public"."leads"."admin_note", "public"."leads"."expert_note", "public"."leads"."created_at", "public"."leads"."updated_at" FROM "public"."leads" WHERE "public"."leads"."expert_id" = $1 ORDER BY "public"."leads"."created_at" DESC LIMIT $2 OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" = CAST($2::text AS "public"."LeadStatus")) OFFSET $3) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" = CAST($2::text AS "public"."LeadStatus")) OFFSET $3) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE "public"."leads"."expert_id" = $1 OFFSET $2) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ ✓ Compiled /uzman-paneli/bildirimler in 147ms (652 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."status"::text FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."app_notifications"."id", "public"."app_notifications"."recipient_type"::text, "public"."app_notifications"."recipient_id", "public"."app_notifications"."title", "public"."app_notifications"."body", "public"."app_notifications"."href", "public"."app_notifications"."is_read", "public"."app_notifications"."read_at", "public"."app_notifications"."metadata", "public"."app_notifications"."created_at" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2) ORDER BY "public"."app_notifications"."created_at" DESC LIMIT $3 OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."city_id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL)) AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."branch_id", "public"."experts"."city_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL))) LIMIT $3 OFFSET $4
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+ GET /psikolog/tr/zeynep-demir 404 in 1384ms
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2,$3,$4) OFFSET $5
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query 
+    SELECT
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'views'
+      ) AS "viewsExists",
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'clicks'
+      ) AS "clicksExists"
+  
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query UPDATE "public"."experts" SET "views" = ("public"."experts"."views" + $1) WHERE "public"."experts"."id" IN ($2,$3)
+prisma:query COMMIT
+ POST /api/view 200 in 740ms
+ ✓ Compiled /uzman-cikis in 84ms (385 modules)
+ ✓ Compiled /giris in 328ms (671 modules)
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."admin_users"."id", "public"."admin_users"."username", "public"."admin_users"."role"::text, "public"."admin_users"."is_active" FROM "public"."admin_users" WHERE ("public"."admin_users"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+ ✓ Compiled /admin in 195ms (667 modules)
+prisma:query COMMIT
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."is_read" = $2) OFFSET $3) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."reviews"."id" FROM "public"."reviews" WHERE "public"."reviews"."status" = CAST($1::text AS "public"."ReviewStatus") OFFSET $2) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE "public"."leads"."status" = CAST($1::text AS "public"."LeadStatus") OFFSET $2) AS "sub"
+prisma:query COMMIT
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."slug", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."city_id" FROM "public"."experts" WHERE 1=1 ORDER BY "public"."experts"."created_at" DESC LIMIT $1 OFFSET $2
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."audit_logs"."id", "public"."audit_logs"."actor_type"::text, "public"."audit_logs"."actor_id", "public"."audit_logs"."actor_label", "public"."audit_logs"."action", "public"."audit_logs"."entity_type", "public"."audit_logs"."entity_id", "public"."audit_logs"."entity_label", "public"."audit_logs"."metadata", "public"."audit_logs"."created_at" FROM "public"."audit_logs" WHERE 1=1 ORDER BY "public"."audit_logs"."created_at" DESC LIMIT $1 OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."audit_logs"."id" FROM "public"."audit_logs" WHERE "public"."audit_logs"."created_at" >= $1 OFFSET $2) AS "sub"
+prisma:query SELECT "public"."admin_users"."id", "public"."admin_users"."username", "public"."admin_users"."role"::text, "public"."admin_users"."is_active" FROM "public"."admin_users" WHERE ("public"."admin_users"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."click_stats"."id" FROM "public"."click_stats" WHERE ("public"."click_stats"."stat_type" = CAST($1::text AS "public"."ClickType") AND "public"."click_stats"."created_at" >= $2) OFFSET $3) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."click_stats"."id" FROM "public"."click_stats" WHERE ("public"."click_stats"."stat_type" = CAST($1::text AS "public"."ClickType") AND "public"."click_stats"."created_at" >= $2) OFFSET $3) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2,$3,$4) OFFSET $5
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2,$3,$4) OFFSET $5
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE ("public"."branches"."slug" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+ ○ Compiling /admin/experts ...
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE ("public"."countries"."code" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+ ✓ Compiled /admin/experts in 1094ms (895 modules)
+ GET /psikolog/tr 500 in 5262ms
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."is_read" = $2) OFFSET $3) AS "sub"
+prisma:query SELECT "public"."admin_users"."id", "public"."admin_users"."username", "public"."admin_users"."role"::text, "public"."admin_users"."is_active" FROM "public"."admin_users" WHERE "public"."admin_users"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."admin_users"."id", "public"."admin_users"."username", "public"."admin_users"."role"::text, "public"."admin_users"."is_active" FROM "public"."admin_users" WHERE "public"."admin_users"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."is_read" = $2) OFFSET $3) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE 1=1 ORDER BY "public"."branches"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."status"::text, "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."views", "public"."experts"."clicks", "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id", "public"."experts"."district_id" FROM "public"."experts" WHERE 1=1 ORDER BY "public"."experts"."created_at" DESC LIMIT $1 OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE 1=1 ORDER BY "public"."branches"."name_tr" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr", "public"."work_areas"."branch_id" FROM "public"."work_areas" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_areas"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_areas"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE 1=1 ORDER BY "public"."countries"."code" ASC OFFSET $1
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."branch_id" FROM "public"."work_methods" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_methods"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_methods"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name", "public"."neighborhoods"."district_id" FROM "public"."neighborhoods" LEFT JOIN "public"."districts" AS "orderby_1" ON ("orderby_1"."id") = ("public"."neighborhoods"."district_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."neighborhoods"."name" ASC OFFSET $1
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" LEFT JOIN "public"."cities" AS "orderby_1" ON ("orderby_1"."id") = ("public"."districts"."city_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."districts"."name" ASC OFFSET $1
+prisma:query 
+    SELECT
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'views'
+      ) AS "viewsExists",
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'clicks'
+      ) AS "clicksExists"
+  
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" LEFT JOIN "public"."countries" AS "orderby_1" ON ("orderby_1"."id") = ("public"."cities"."country_id") WHERE 1=1 ORDER BY "orderby_1"."code" ASC, "public"."cities"."name" ASC OFFSET $1
+prisma:query 
+    SELECT
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'views'
+      ) AS "viewsExists",
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'clicks'
+      ) AS "clicksExists"
+  
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" LEFT JOIN "public"."countries" AS "orderby_1" ON ("orderby_1"."id") = ("public"."cities"."country_id") WHERE 1=1 ORDER BY "orderby_1"."code" ASC, "public"."cities"."name" ASC OFFSET $1
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."branch_id" FROM "public"."work_methods" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_methods"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_methods"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr", "public"."work_areas"."branch_id" FROM "public"."work_areas" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_areas"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_areas"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name", "public"."neighborhoods"."district_id" FROM "public"."neighborhoods" LEFT JOIN "public"."districts" AS "orderby_1" ON ("orderby_1"."id") = ("public"."neighborhoods"."district_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."neighborhoods"."name" ASC OFFSET $1
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" LEFT JOIN "public"."cities" AS "orderby_1" ON ("orderby_1"."id") = ("public"."districts"."city_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."districts"."name" ASC OFFSET $1
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE 1=1 ORDER BY "public"."countries"."code" ASC OFFSET $1
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."status"::text, "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."views", "public"."experts"."clicks", "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id", "public"."experts"."district_id" FROM "public"."experts" WHERE 1=1 ORDER BY "public"."experts"."created_at" DESC LIMIT $1 OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query COMMIT
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query COMMIT
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query COMMIT
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2,$3,$4) OFFSET $5
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2,$3,$4) OFFSET $5
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+ GET /psikolog/tr 200 in 6344ms
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."admin_users"."id", "public"."admin_users"."username", "public"."admin_users"."role"::text, "public"."admin_users"."is_active" FROM "public"."admin_users" WHERE ("public"."admin_users"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query 
+    SELECT
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'views'
+      ) AS "viewsExists",
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'clicks'
+      ) AS "clicksExists"
+  
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."branch_id" FROM "public"."work_methods" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_methods"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_methods"."name_tr" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."status"::text, "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."views", "public"."experts"."clicks", "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id", "public"."experts"."district_id" FROM "public"."experts" WHERE 1=1 ORDER BY "public"."experts"."created_at" DESC LIMIT $1 OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" LEFT JOIN "public"."countries" AS "orderby_1" ON ("orderby_1"."id") = ("public"."cities"."country_id") WHERE 1=1 ORDER BY "orderby_1"."code" ASC, "public"."cities"."name" ASC OFFSET $1
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" LEFT JOIN "public"."cities" AS "orderby_1" ON ("orderby_1"."id") = ("public"."districts"."city_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."districts"."name" ASC OFFSET $1
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name", "public"."neighborhoods"."district_id" FROM "public"."neighborhoods" LEFT JOIN "public"."districts" AS "orderby_1" ON ("orderby_1"."id") = ("public"."neighborhoods"."district_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."neighborhoods"."name" ASC OFFSET $1
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE 1=1 ORDER BY "public"."countries"."code" ASC OFFSET $1
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."status"::text, "public"."experts"."sort_order" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr", "public"."work_areas"."branch_id" FROM "public"."work_areas" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_areas"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_areas"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE 1=1 ORDER BY "public"."branches"."name_tr" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2,$3) OFFSET $4
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."admin_users"."id", "public"."admin_users"."username", "public"."admin_users"."role"::text, "public"."admin_users"."is_active" FROM "public"."admin_users" WHERE ("public"."admin_users"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."settings" ("id","key","value") VALUES ($1,$2,$3) ON CONFLICT ("key") DO UPDATE SET "value" = $4 WHERE ("public"."settings"."key" = $5 AND 1=1) RETURNING "public"."settings"."id", "public"."settings"."key", "public"."settings"."value"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."settings" ("id","key","value") VALUES ($1,$2,$3) ON CONFLICT ("key") DO UPDATE SET "value" = $4 WHERE ("public"."settings"."key" = $5 AND 1=1) RETURNING "public"."settings"."id", "public"."settings"."key", "public"."settings"."value"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."audit_logs" ("id","actor_type","actor_id","actor_label","action","entity_type","entity_id","entity_label","metadata","created_at") VALUES ($1,CAST($2::text AS "public"."AuditActorType"),$3,$4,$5,$6,$7,$8,$9,$10) RETURNING "public"."audit_logs"."id"
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."is_read" = $2) OFFSET $3) AS "sub"
+prisma:query SELECT "public"."admin_users"."id", "public"."admin_users"."username", "public"."admin_users"."role"::text, "public"."admin_users"."is_active" FROM "public"."admin_users" WHERE "public"."admin_users"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query 
+    SELECT
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'views'
+      ) AS "viewsExists",
+      EXISTS (
+        SELECT 1
+        FROM information_schema.columns
+        WHERE table_name = 'experts' AND column_name = 'clicks'
+      ) AS "clicksExists"
+  
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE 1=1 ORDER BY "public"."branches"."name_tr" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."status"::text, "public"."experts"."sort_order" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" LEFT JOIN "public"."countries" AS "orderby_1" ON ("orderby_1"."id") = ("public"."cities"."country_id") WHERE 1=1 ORDER BY "orderby_1"."code" ASC, "public"."cities"."name" ASC OFFSET $1
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr", "public"."work_areas"."branch_id" FROM "public"."work_areas" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_areas"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_areas"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE 1=1 ORDER BY "public"."countries"."code" ASC OFFSET $1
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."branch_id" FROM "public"."work_methods" LEFT JOIN "public"."branches" AS "orderby_1" ON ("orderby_1"."id") = ("public"."work_methods"."branch_id") WHERE 1=1 ORDER BY "orderby_1"."name_tr" ASC, "public"."work_methods"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."status"::text, "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."views", "public"."experts"."clicks", "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id", "public"."experts"."district_id" FROM "public"."experts" WHERE 1=1 ORDER BY "public"."experts"."created_at" DESC LIMIT $1 OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name", "public"."neighborhoods"."district_id" FROM "public"."neighborhoods" LEFT JOIN "public"."districts" AS "orderby_1" ON ("orderby_1"."id") = ("public"."neighborhoods"."district_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."neighborhoods"."name" ASC OFFSET $1
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" LEFT JOIN "public"."cities" AS "orderby_1" ON ("orderby_1"."id") = ("public"."districts"."city_id") WHERE 1=1 ORDER BY "orderby_1"."name" ASC, "public"."districts"."name" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name", "public"."districts"."city_id" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."country_id" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1,$2,$3) OFFSET $4
+prisma:query COMMIT
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2,$3) OFFSET $4
+prisma:query COMMIT
+ POST /admin/experts?edit=cmn3633b7001k12044tqwd4or 303 in 4206ms
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") OFFSET $2) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."branches"."id" FROM "public"."branches" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."countries"."id" FROM "public"."countries" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ ✓ Compiled /api/subfolder-configs in 143ms (413 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id" OFFSET $2
+prisma:query SELECT "public"."subfolder_configs"."id", "public"."subfolder_configs"."branch_id", "public"."subfolder_configs"."country_id", "public"."subfolder_configs"."is_active", "public"."subfolder_configs"."icon", "public"."subfolder_configs"."display_name", "public"."subfolder_configs"."expert_count", "public"."subfolder_configs"."sort_order", "public"."subfolder_configs"."theme_color", "public"."subfolder_configs"."analytics_config", "public"."subfolder_configs"."robots_txt" FROM "public"."subfolder_configs" WHERE "public"."subfolder_configs"."is_active" = $1 ORDER BY "public"."subfolder_configs"."sort_order" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+ GET /api/subfolder-configs 200 in 845ms
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."subfolder_configs"."id", "public"."subfolder_configs"."branch_id", "public"."subfolder_configs"."country_id", "public"."subfolder_configs"."is_active", "public"."subfolder_configs"."icon", "public"."subfolder_configs"."display_name", "public"."subfolder_configs"."expert_count", "public"."subfolder_configs"."sort_order", "public"."subfolder_configs"."theme_color", "public"."subfolder_configs"."analytics_config", "public"."subfolder_configs"."robots_txt" FROM "public"."subfolder_configs" WHERE "public"."subfolder_configs"."is_active" = $1 ORDER BY "public"."subfolder_configs"."sort_order" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id" OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+ GET /api/subfolder-configs 200 in 635ms
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."districts"."id", "public"."districts"."city_id", "public"."districts"."slug", "public"."districts"."name" FROM "public"."districts" WHERE 1=1 ORDER BY "public"."districts"."name" ASC OFFSET $1
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE 1=1 ORDER BY "public"."countries"."code" ASC OFFSET $1
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE 1=1 ORDER BY "public"."branches"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."cities"."id", "public"."cities"."country_id", "public"."cities"."slug", "public"."cities"."name" FROM "public"."cities" WHERE 1=1 ORDER BY "public"."cities"."name" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."branch_id", "public"."work_areas"."slug", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE 1=1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."branch_id", "public"."work_methods"."slug", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE 1=1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $1
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."district_id", "public"."neighborhoods"."slug", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE 1=1 ORDER BY "public"."neighborhoods"."name" ASC OFFSET $1
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ ✓ Compiled /uzman-giris in 81ms (416 modules)
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."slug", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."slug", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ POST /uzman-giris 303 in 2711ms
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ POST /uzman-giris 303 in 2556ms
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query UPDATE "public"."experts" SET "status" = CAST($1::text AS "public"."ExpertStatus") WHERE ("public"."experts"."id" = $2 AND 1=1) RETURNING "public"."experts"."id"
+prisma:query INSERT INTO "public"."settings" ("id","key","value") VALUES ($1,$2,$3) ON CONFLICT ("key") DO UPDATE SET "value" = $4 WHERE ("public"."settings"."key" = $5 AND 1=1) RETURNING "public"."settings"."id", "public"."settings"."key", "public"."settings"."value"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."audit_logs" ("id","actor_type","actor_id","actor_label","action","entity_type","entity_id","entity_label","metadata","created_at") VALUES ($1,CAST($2::text AS "public"."AuditActorType"),$3,$4,$5,$6,$7,$8,$9,$10) RETURNING "public"."audit_logs"."id"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ POST /uzman-paneli 303 in 3496ms
+ ✓ Compiled /[branch]/[country]/[expert-slug] in 202ms (391 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."branch_id", "public"."experts"."city_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL))) LIMIT $3 OFFSET $4
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."city_id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL)) AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) LIMIT $4 OFFSET $5
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+ GET /psikolog/tr/ayse-yilmaz 404 in 1573ms
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."status"::text FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DELETE FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) RETURNING "public"."settings"."id", "public"."settings"."key", "public"."settings"."value"
+prisma:query ROLLBACK
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."settings" ("id","key","value") VALUES ($1,$2,$3) ON CONFLICT ("key") DO UPDATE SET "value" = $4 WHERE ("public"."settings"."key" = $5 AND 1=1) RETURNING "public"."settings"."id", "public"."settings"."key", "public"."settings"."value"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."settings" ("id","key","value") VALUES ($1,$2,$3) ON CONFLICT ("key") DO UPDATE SET "value" = $4 WHERE ("public"."settings"."key" = $5 AND 1=1) RETURNING "public"."settings"."id", "public"."settings"."key", "public"."settings"."value"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."settings"."id", "public"."settings"."key", "public"."settings"."value" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."email_outbox" ("id","template","recipient_email","recipient_name","subject","text_body","preview_url","metadata","status","attempt_count","created_at","updated_at") VALUES ($1,$2,$3,$4,$5,$6,$7,$8,CAST($9::text AS "public"."EmailOutboxStatus"),$10,$11,$12) RETURNING "public"."email_outbox"."id", "public"."email_outbox"."preview_url", "public"."email_outbox"."status"::text
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query INSERT INTO "public"."audit_logs" ("id","actor_type","actor_id","actor_label","action","entity_type","entity_id","entity_label","created_at") VALUES ($1,CAST($2::text AS "public"."AuditActorType"),$3,$4,$5,$6,$7,$8,$9) RETURNING "public"."audit_logs"."id"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+ POST /uzman-paneli?media=error 303 in 4286ms
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ ✓ Compiled /uzman-sifremi-unuttum in 334ms (851 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."city_id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL)) AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."branch_id", "public"."experts"."city_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL))) LIMIT $3 OFFSET $4
+prisma:query SELECT "public"."experts"."id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."branch_id", "public"."experts"."city_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL))) LIMIT $3 OFFSET $4
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."branch_id", "public"."experts"."city_id", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" LEFT JOIN "public"."branches" AS "j1" ON ("j1"."id") = ("public"."experts"."branch_id") WHERE ("public"."experts"."slug" = $1 AND ("j1"."slug" = $2 AND ("j1"."id" IS NOT NULL)) AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) LIMIT $4 OFFSET $5
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+ GET /psikolog/tr/ayse-yilmaz 404 in 1492ms
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."status"::text, "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE ("public"."experts"."id" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."branch_id" = $1 ORDER BY "public"."work_areas"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."leads"."id" FROM "public"."leads" WHERE ("public"."leads"."expert_id" = $1 AND "public"."leads"."status" IN (CAST($2::text AS "public"."LeadStatus"),CAST($3::text AS "public"."LeadStatus"))) OFFSET $4) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."app_notifications"."id" FROM "public"."app_notifications" WHERE ("public"."app_notifications"."recipient_type" = CAST($1::text AS "public"."AppNotificationRecipientType") AND "public"."app_notifications"."recipient_id" = $2 AND "public"."app_notifications"."is_read" = $3) OFFSET $4) AS "sub"
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value", "public"."settings"."key" FROM "public"."settings" WHERE "public"."settings"."key" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."branches"."id" FROM "public"."branches" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."countries"."id" FROM "public"."countries" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") OFFSET $2) AS "sub"
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ ✓ Compiled /api/subfolder-configs in 61ms (410 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id" OFFSET $2
+prisma:query SELECT "public"."subfolder_configs"."id", "public"."subfolder_configs"."branch_id", "public"."subfolder_configs"."country_id", "public"."subfolder_configs"."is_active", "public"."subfolder_configs"."icon", "public"."subfolder_configs"."display_name", "public"."subfolder_configs"."expert_count", "public"."subfolder_configs"."sort_order", "public"."subfolder_configs"."theme_color", "public"."subfolder_configs"."analytics_config", "public"."subfolder_configs"."robots_txt" FROM "public"."subfolder_configs" WHERE "public"."subfolder_configs"."is_active" = $1 ORDER BY "public"."subfolder_configs"."sort_order" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+ GET /api/subfolder-configs 200 in 767ms
+prisma:query BEGIN
+ GET /api/subfolder-configs 200 in 71ms
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id" OFFSET $2
+prisma:query SELECT "public"."subfolder_configs"."id", "public"."subfolder_configs"."branch_id", "public"."subfolder_configs"."country_id", "public"."subfolder_configs"."is_active", "public"."subfolder_configs"."icon", "public"."subfolder_configs"."display_name", "public"."subfolder_configs"."expert_count", "public"."subfolder_configs"."sort_order", "public"."subfolder_configs"."theme_color", "public"."subfolder_configs"."analytics_config", "public"."subfolder_configs"."robots_txt" FROM "public"."subfolder_configs" WHERE "public"."subfolder_configs"."is_active" = $1 ORDER BY "public"."subfolder_configs"."sort_order" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+ GET /psikolog/tr 500 in 7ms
+ ✓ Compiled in 382ms (834 modules)
+ GET /_next/static/webpack/dbdbc934cdf36f17.webpack.hot-update.json 500 in 444ms
+ GET /psikolog/tr 200 in 893ms
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query COMMIT
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query COMMIT
+prisma:query DEALLOCATE ALL
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+ GET /psikolog/tr 200 in 3825ms
+prisma:query COMMIT
+ ✓ Compiled in 692ms (848 modules)
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+ ✓ Compiled in 230ms (848 modules)
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+ ✓ Compiled in 242ms (848 modules)
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code" FROM "public"."countries" WHERE "public"."countries"."code" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) OFFSET $4) AS "sub"
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."experts"."id", "public"."experts"."slug", "public"."experts"."full_name", "public"."experts"."short_bio", "public"."experts"."about", "public"."experts"."phone", "public"."experts"."whatsapp", "public"."experts"."is_online", "public"."experts"."is_verified", "public"."experts"."is_premium", "public"."experts"."city_id", "public"."experts"."district_id", "public"."experts"."neighborhood_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus")) ORDER BY "public"."experts"."sort_order" ASC, "public"."experts"."is_premium" DESC, "public"."experts"."created_at" DESC LIMIT $4 OFFSET $5
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name" FROM "public"."cities" WHERE "public"."cities"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."districts"."id", "public"."districts"."name" FROM "public"."districts" WHERE "public"."districts"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."neighborhoods"."id", "public"."neighborhoods"."name" FROM "public"."neighborhoods" WHERE "public"."neighborhoods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_methods"."expert_id", "public"."expert_work_methods"."work_method_id" FROM "public"."expert_work_methods" WHERE "public"."expert_work_methods"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr" FROM "public"."work_methods" WHERE "public"."work_methods"."id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."expert_work_areas"."expert_id", "public"."expert_work_areas"."work_area_id" FROM "public"."expert_work_areas" WHERE "public"."expert_work_areas"."expert_id" IN ($1) OFFSET $2
+prisma:query SELECT "public"."work_areas"."id", "public"."work_areas"."name_tr" FROM "public"."work_areas" WHERE "public"."work_areas"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE "public"."cities"."country_id" = $1 ORDER BY "public"."cities"."name" ASC OFFSET $2
+prisma:query SELECT COUNT(*), "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."branch_id" = $1 AND "public"."experts"."country_id" = $2 AND "public"."experts"."status" = CAST($3::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."city_id" OFFSET $4
+prisma:query SELECT "public"."work_methods"."id", "public"."work_methods"."name_tr", "public"."work_methods"."slug" FROM "public"."work_methods" WHERE "public"."work_methods"."branch_id" = $1 ORDER BY "public"."work_methods"."name_tr" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."seo_contents"."id", "public"."seo_contents"."url_path", "public"."seo_contents"."h1", "public"."seo_contents"."meta_title", "public"."seo_contents"."meta_description", "public"."seo_contents"."footer_content", "public"."seo_contents"."faq_items" FROM "public"."seo_contents" WHERE ("public"."seo_contents"."url_path" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query COMMIT
+ GET / 500 in 11ms
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ GET /_next/static/chunks/fallback/pages/_app.js 404 in 1662ms
+ GET /_next/static/chunks/fallback/pages/_error.js 404 in 1663ms
+ GET /_next/static/chunks/fallback/react-refresh.js 404 in 1663ms
+ GET /_next/static/chunks/fallback/webpack.js 404 in 1666ms
+ GET /_next/static/chunks/fallback/main.js 404 in 1664ms
+ GET / 500 in 15ms
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query SELECT "public"."branches"."id", "public"."branches"."name_tr", "public"."branches"."slug" FROM "public"."branches" WHERE "public"."branches"."slug" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ GET /_next/static/chunks/fallback/webpack.js 404 in 1209ms
+ GET /_next/static/chunks/fallback/pages/_app.js 404 in 1204ms
+ GET /_next/static/chunks/fallback/pages/_error.js 404 in 1205ms
+ GET /_next/static/chunks/fallback/react-refresh.js 404 in 1205ms
+ GET /_next/static/chunks/fallback/main.js 404 in 1205ms
+ ✓ Compiled in 183ms (469 modules)
+ ✓ Compiled in 106ms (469 modules)
+ ✓ Compiled in 258ms (848 modules)
+ ✓ Compiled in 253ms (848 modules)
+ ✓ Compiled in 364ms (848 modules)
+ ✓ Compiled in 126ms (469 modules)
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query SELECT 1
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."branches"."id" FROM "public"."branches" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query SELECT "public"."settings"."id", "public"."settings"."value" FROM "public"."settings" WHERE ("public"."settings"."key" = $1 AND 1=1) LIMIT $2 OFFSET $3
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."experts"."id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") OFFSET $2) AS "sub"
+prisma:query SELECT COUNT(*) FROM (SELECT "public"."countries"."id" FROM "public"."countries" WHERE 1=1 OFFSET $1) AS "sub"
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+ GET / 200 in 582ms
+ ✓ Compiled /uzman-kayit in 289ms (407 modules)
+ ✓ Compiled (419 modules)
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query BEGIN
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query DEALLOCATE ALL
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id" FROM "public"."experts" WHERE "public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id" OFFSET $2
+prisma:query SELECT "public"."cities"."id", "public"."cities"."name", "public"."cities"."slug" FROM "public"."cities" WHERE 1=1 OFFSET $1
+prisma:query SELECT COUNT(*), "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id" FROM "public"."experts" WHERE ("public"."experts"."status" = CAST($1::text AS "public"."ExpertStatus") AND "public"."experts"."city_id" IS NOT NULL) GROUP BY "public"."experts"."branch_id", "public"."experts"."country_id", "public"."experts"."city_id" OFFSET $2
+prisma:query SELECT "public"."subfolder_configs"."id", "public"."subfolder_configs"."branch_id", "public"."subfolder_configs"."country_id", "public"."subfolder_configs"."is_active", "public"."subfolder_configs"."icon", "public"."subfolder_configs"."display_name", "public"."subfolder_configs"."expert_count", "public"."subfolder_configs"."sort_order", "public"."subfolder_configs"."theme_color", "public"."subfolder_configs"."analytics_config", "public"."subfolder_configs"."robots_txt" FROM "public"."subfolder_configs" WHERE "public"."subfolder_configs"."is_active" = $1 ORDER BY "public"."subfolder_configs"."sort_order" ASC OFFSET $2
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query COMMIT
+prisma:query SELECT "public"."branches"."id", "public"."branches"."slug", "public"."branches"."name_tr", "public"."branches"."name_me", "public"."branches"."name_en" FROM "public"."branches" WHERE "public"."branches"."id" IN ($1,$2,$3,$4,$5) OFFSET $6
+prisma:query SELECT "public"."countries"."id", "public"."countries"."code", "public"."countries"."language", "public"."countries"."currency" FROM "public"."countries" WHERE "public"."countries"."id" IN ($1,$2) OFFSET $3
+prisma:query COMMIT
+ GET /api/subfolder-configs 200 in 1245ms
+ ✓ Compiled /admin/seo in 228ms (884 modules)
+ ✓ Compiled /admin/settings in 180ms (887 modules)
